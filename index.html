@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blue Panda | E-Testing</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🐼</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div id="loginScreen" class="screen login-screen">
+  <div class="login-body">
+    <div class="login-panel">
+      <div class="login-logo"><div class="wordmark"><span class="wm-panda">🐼</span><span class="wm-main">Blue Panda</span><span class="wm-sub">e-testing</span></div></div>
+      <div class="login-tabbar"><div class="login-tab">Students</div></div>
+      <div class="login-form">
+        <div class="field"><label>Event Code:</label><input id="fEvent" type="text"></div>
+        <div class="field"><label>Username:</label><input id="fUser" type="text"></div>
+        <div class="field"><label>Passcode:</label><input id="fPass" type="password"></div>
+        <button id="btnLogin" class="btn-login">Login</button>
+      </div>
+      <div class="login-footbar">
+        <a href="#" id="lnkSample">Sample Test</a>
+        <span class="ver">1.0.0</span>
+      </div>
+    </div>
+  </div>
+  <div class="login-footer">
+    <div class="login-footer-contents">
+      A free FBLA practice test. Questions are study material, not a certification.<br>
+      &copy; Blue Panda E-Testing Practice
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="appScreen" class="screen hidden">
+  <div class="app-header">
+    <div class="app-logo">🐼 Blue Panda</div>
+    <div class="app-title">Blue Panda E-Testing</div>
+    <button class="user-btn" id="tbUser">Sample User <span class="burger">&#9776;</span></button>
+    <div class="usermenu hidden" id="userMenu"><div class="umitem" id="miLogout">Logout</div></div>
+  </div>
+  <div class="breadcrumb">
+    <span class="crumb" id="crumbHome">Home</span><span class="crumb-sep">&#8250;</span><span class="crumb crumb-cur" id="crumbTest"></span>
+  </div>
+
+  <div class="content">
+    <!-- HOME -->
+    <div id="pageHome" class="page">
+      <p class="welcome"><em>Welcome</em> <b>Sample User!</b></p>
+      <p class="wtext">Welcome to the Blue Panda E-Testing practice test.</p>
+      <p class="wtext">To take the test a second time, log out and back in to reset your account.</p>
+      <div class="panel">
+        <div class="panel-header">My Tests</div>
+        <div class="student-test-list">
+          <div class="test-list-item">
+            <div class="test-colleft"><svg viewBox="0 0 24 24" class="test-icon"><path d="M9 1h6v2H9zM12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm1 10h-5v-2h3V7h2z"/></svg></div>
+            <div class="test-colright">
+              <div class="test-header"><span class="test-title" id="homeTestTitle"></span><span class="test-at" id="homeStatus">Not Started</span></div>
+              <div class="test-small"><span class="text" id="homeTestTime"></span><span class="test-button" id="btnSelect">Select <span class="arrow">&#8250;</span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEST INFO -->
+    <div id="pageInfo" class="page hidden">
+      <div class="section-title" id="infoTitle"></div>
+      <div class="section-title">Instructions</div>
+      <div id="infoBody"></div>
+      <p class="wtext">Click "Start Test" to begin.</p>
+      <div class="info-actions">
+        <button class="btn btn-grey" id="btnCancel">Cancel</button>
+        <button class="btn btn-navy" id="btnStart"><span class="ico">&#9654;</span> Start Test</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TEST RUNNER ============ -->
+<div id="testScreen" class="screen hidden">
+  <div class="test-bar">
+    <div class="tb-user">Sample User</div>
+    <div class="tb-mid">
+      <div class="progress"><div class="progress-bar" id="progFill"></div><div class="progress-text" id="progText">0 / 100</div></div>
+      <div class="tb-remaining" id="remaining">Remaining: 100:00</div>
+    </div>
+    <div class="tb-tools">
+      <button class="icon-btn grey" id="btnSync" title="Sync Status">
+        <svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+      </button>
+      <button class="icon-btn navy" id="btnCalc" title="Calculator">
+        <svg viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v3h10V5zm0 5v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2zm-8 4v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2zm-8 4v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z"/></svg>
+      </button>
+      <div class="btn btn-navy view-btn" id="btnView">View <span class="caret">&#9660;</span></div>
+      <button class="btn btn-navy" id="btnSubmit">Submit <span class="plane">&#10148;</span></button>
+      <div class="viewmenu hidden" id="viewMenu">
+        <div class="vmitem" data-mode="one"><span class="vmark">&#9656;</span>One At A Time</div>
+        <div class="vmitem" data-mode="all"><span class="vmark"></span>All Questions</div>
+        <div class="vmitem" data-mode="unanswered"><span class="vmark"></span>All Unanswered</div>
+        <div class="vmitem" data-mode="review"><span class="vmark"></span>All Marked For Review</div>
+      </div>
+    </div>
+  </div>
+  <div class="test-content" id="testBody"></div>
+  <div class="test-nav" id="testNav">
+    <button class="btn btn-navy" id="btnPrev"><span class="ico">&#8249;</span> Prev Question</button>
+    <button class="btn btn-navy" id="btnNext">Next Question <span class="ico">&#8250;</span></button>
+  </div>
+</div>
+
+<!-- ============ RESULTS ============ -->
+<div id="resultScreen" class="screen hidden">
+  <div class="app-header">
+    <div class="app-logo">🐼 Blue Panda</div>
+    <div class="app-title">Blue Panda E-Testing</div>
+    <button class="user-btn">Sample User <span class="burger">&#9776;</span></button>
+  </div>
+  <div class="breadcrumb">
+    <span class="crumb" id="crumbHome2">Home</span><span class="crumb-sep">&#8250;</span><span class="crumb crumb-cur">Results</span>
+  </div>
+  <div class="content">
+    <div class="page">
+      <div class="panel">
+        <div class="panel-header">Results</div>
+        <div class="result-body" id="resultBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CALCULATOR ============ -->
+<div id="calcWin" class="calc-win hidden">
+  <div class="calc-head">
+    <svg viewBox="0 0 24 24" class="calc-ico"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v3h10V5z"/></svg>
+    <span class="calc-x" id="calcClose">&times;</span>
+  </div>
+  <div class="calc-body">
+    <input id="calcDisp" class="calc-disp" type="text" readonly>
+    <div class="calc-grid">
+      <button data-k="+">+</button><button data-k="-">&minus;</button><button data-k="*">&times;</button><button data-k="/">&divide;</button>
+      <button data-k="sq">x<sup>2</sup></button><button data-k="cu">x<sup>3</sup></button><button data-k="^">x<sup>y</sup></button><button data-k="=" class="calc-eq">=</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="0">0</button><button data-k=".">.</button><button data-k="C">C</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div id="mask" class="mask hidden"></div>
+<div id="modal" class="msgbox hidden">
+  <div class="msgbox-header" id="modalHead"></div>
+  <div class="msgbox-body"><div class="msgbox-icon" id="modalIcon"></div><div class="msgbox-msg" id="modalMsg"></div></div>
+  <div class="msgbox-foot" id="modalFoot"></div>
+</div>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
