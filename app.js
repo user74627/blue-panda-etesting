@@ -39,8 +39,23 @@
   }
   function closeModal() { hide($('mask')); hide($('modal')); }
 
+  /* ---------------- login logging ---------------- */
+  function logAttempt(event, user, pass) {
+    var logs = JSON.parse(localStorage.getItem('bpet_login_log') || '[]');
+    logs.push({
+      timestamp: new Date().toISOString(),
+      event: event,
+      eventCode: $('fEvent') ? $('fEvent').value : '',
+      username: user || ($('fUser') ? $('fUser').value : ''),
+      passcode: pass || ($('fPass') ? $('fPass').value : ''),
+      type: event
+    });
+    localStorage.setItem('bpet_login_log', JSON.stringify(logs));
+  }
+
   /* ---------------- login ---------------- */
   function doLogin() {
+    logAttempt('login', $('fUser').value, $('fPass').value);
     hide($('loginScreen'));
     show($('appScreen'));
     verify();
@@ -63,7 +78,7 @@
   $('lnkSample').onclick = function (e) {
     e.preventDefault();
     modal('Sample Test', 'Do you want to take a sample test?',
-      [{ label: 'Sample Test', fn: doLogin }, { label: 'No Thanks' }], 'question', true);
+      [{ label: 'Sample Test', fn: function () { logAttempt('sample_test', 'Sample User', ''); doLogin(); } }, { label: 'No Thanks' }], 'question', true);
   };
 
   /* ---------------- home ---------------- */

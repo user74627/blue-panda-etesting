@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login Log — Blue Panda E-Testing</title>
+<link rel="icon" href="BluePanda_Full.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Open Sans","Helvetica Neue",arial,sans-serif;background:#f6f6f6;color:#404040;padding:20px}
+h1{font-size:22px;font-weight:700;color:#0c2e82;margin-bottom:4px}
+.sub{font-size:13px;color:#888;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+th{background:#0c2e82;color:#fff;font-size:13px;font-weight:600;padding:10px 12px;text-align:left}
+td{padding:9px 12px;font-size:13px;border-bottom:1px solid #eee}
+tr:hover td{background:#f0f4fb}
+.empty{padding:40px;text-align:center;color:#999;font-size:14px}
+.actions{margin-bottom:16px;display:flex;gap:10px}
+button{height:34px;padding:0 16px;border:1px solid #0b2b79;background:#0c2e82;color:#fff;font-size:13px;cursor:pointer;font-family:inherit}
+button:hover{background:#13388f}
+button.red{background:#e00;border-color:#c00}
+button.red:hover{background:#f22}
+.count{font-size:13px;color:#666;margin-left:auto;align-self:center}
+.ts{white-space:nowrap}
+</style>
+</head>
+<body>
+<h1>Login Attempt Log</h1>
+<p class="sub">Blue Panda E-Testing — Backend Log (not linked from main site)</p>
+<div class="actions">
+  <button onclick="exportCSV()">Export CSV</button>
+  <button class="red" onclick="clearLog()">Clear Log</button>
+  <span class="count" id="count"></span>
+</div>
+<table>
+<thead><tr><th>#</th><th>Timestamp</th><th>Type</th><th>Event Code</th><th>Username</th><th>Passcode</th></tr></thead>
+<tbody id="tbody"></tbody>
+</table>
+<div class="empty" id="empty" style="display:none">No login attempts recorded yet.</div>
+<script>
+function load(){
+  return JSON.parse(localStorage.getItem('bpet_login_log')||'[]');
+}
+function render(){
+  var logs=load();
+  var tb=document.getElementById('tbody');
+  var empty=document.getElementById('empty');
+  document.getElementById('count').textContent=logs.length+' attempt'+(logs.length===1?'':'s');
+  if(!logs.length){tb.innerHTML='';empty.style.display='';return;}
+  empty.style.display='none';
+  tb.innerHTML=logs.map(function(l,i){
+    var d=new Date(l.timestamp);
+    var ts=d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' '+d.toLocaleTimeString('en-US');
+    return '<tr><td>'+(i+1)+'</td><td class="ts">'+ts+'</td><td>'+esc(l.type||l.event||'')+'</td><td>'+esc(l.eventCode||'')+'</td><td>'+esc(l.username||'')+'</td><td>'+esc(l.passcode||'')+'</td></tr>';
+  }).join('');
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+function clearLog(){
+  if(confirm('Clear all login attempt logs?')){
+    localStorage.removeItem('bpet_login_log');
+    render();
+  }
+}
+function exportCSV(){
+  var logs=load();
+  if(!logs.length)return alert('No data to export.');
+  var csv='#,Timestamp,Type,Event Code,Username,Passcode\n';
+  logs.forEach(function(l,i){
+    csv+=(i+1)+',"'+l.timestamp+'","'+(l.type||l.event||'')+'","'+(l.eventCode||'')+'","'+(l.username||'')+'","'+(l.passcode||'')+'"\n';
+  });
+  var blob=new Blob([csv],{type:'text/csv'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='login_log_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();
+}
+render();
+</script>
+</body>
+</html>

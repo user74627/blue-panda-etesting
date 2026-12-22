@@ -1,7 +1,7 @@
 /* 100 Data Science & AI questions. a = index of the correct option. */
 window.TEST_BANK = {
   title: "Data Science & AI Certification Test",
-  minutes: 100,
+  minutes: 50,
   instructions: [
     "This test contains 100 multiple-choice questions covering statistics, machine learning, deep learning, NLP, and applied AI.",
     "Click the calculator icon to open the built in calculator.",
