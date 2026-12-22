@@ -47,8 +47,8 @@
   }
   function verify() {
     modal('User Verification',
-      'Please confirm your identity:<br><br>Name: <b style="color:#f00">Sample User</b><br>' +
-      'Group: <b style="color:#f00">Practice Group</b>',
+      'Please confirm your identity:<br><br>Name: <b style="color:#f00">Saiarchish Varma Mudunuri</b><br>' +
+      'Group: <b style="color:#f00">North Carolina School of Science and Mathematics</b>',
       [{ label: 'This Is Me!' }, { label: 'Logout', cls: 'red', fn: logout }]);
   }
   function logout() {

@@ -1,4 +1,4 @@
-# DataPrep E-Testing — Data Science & AI practice test
+# Blue Panda E-Testing — FBLA Practice Test
 
 A self-contained static practice test: 100 multiple-choice data science and
 AI questions in a timed, exam-style runner. No build step, no dependencies.

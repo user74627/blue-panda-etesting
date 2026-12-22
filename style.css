@@ -40,9 +40,9 @@ button{font-family:inherit}
   display:flex;align-items:center;justify-content:center;
 }
 .login-panel{width:400px;background:#fff}
-.login-logo{height:160px;display:flex;align-items:center;justify-content:center;background:#fff}
+.login-logo{height:120px;display:flex;align-items:center;justify-content:center;background:#fff}
+.login-logo-img{height:80px;width:auto}
 .wordmark{text-align:center;line-height:1}
-.wm-panda{display:block;font-size:48px;line-height:1.1}
 .wm-main{display:block;font-size:46px;font-weight:700;color:var(--navy);letter-spacing:-1px}
 .wm-sub{display:block;margin-top:6px;font-size:18px;font-weight:700;color:var(--navy);letter-spacing:5px}
 .login-tabbar{height:44px;background:var(--navy);padding:8px 0 0 8px}
@@ -80,7 +80,8 @@ button{font-family:inherit}
 
 /* =================== APP HEADER =================== */
 .app-header{height:50px;background:var(--sky);position:relative;display:flex;align-items:center}
-.app-logo{margin-left:15px;font-size:21px;font-weight:700;color:var(--navy);letter-spacing:-.3px}
+.app-logo{margin-left:15px;display:flex;align-items:center}
+.header-logo{height:40px;width:auto}
 .app-title{
   position:absolute;left:0;right:0;text-align:center;
   font-size:20px;font-weight:700;color:var(--text);pointer-events:none;

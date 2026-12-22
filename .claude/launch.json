@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "practice-test", "runtimeExecutable": "node", "runtimeArgs": ["serve.cjs"], "port": 8777 }
+  ]
+}
