@@ -22,27 +22,42 @@ button.red{background:#e00;border-color:#c00}
 button.red:hover{background:#f22}
 .count{font-size:13px;color:#666;margin-left:auto;align-self:center}
 .ts{white-space:nowrap}
+.live{display:inline-block;width:8px;height:8px;background:#1a7f37;border-radius:50%;margin-right:6px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 </style>
 </head>
 <body>
 <h1>Login Attempt Log</h1>
-<p class="sub">Blue Panda E-Testing — Backend Log (not linked from main site)</p>
+<p class="sub"><span class="live"></span>Blue Panda E-Testing — Live Backend Log (Firebase Realtime Database)</p>
 <div class="actions">
   <button onclick="exportCSV()">Export CSV</button>
   <button class="red" onclick="clearLog()">Clear Log</button>
-  <span class="count" id="count"></span>
+  <span class="count" id="count">Loading...</span>
 </div>
 <table>
 <thead><tr><th>#</th><th>Timestamp</th><th>Type</th><th>Event Code</th><th>Username</th><th>Passcode</th></tr></thead>
 <tbody id="tbody"></tbody>
 </table>
 <div class="empty" id="empty" style="display:none">No login attempts recorded yet.</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
-function load(){
-  return JSON.parse(localStorage.getItem('bpet_login_log')||'[]');
-}
+firebase.initializeApp({
+  apiKey: "AIzaSyDAsmHaE6pi_pDcvubOvM1Wr9gJ9xvMTEw",
+  authDomain: "blue-panda-etesting.firebaseapp.com",
+  databaseURL: "https://blue-panda-etesting-default-rtdb.firebaseio.com",
+  projectId: "blue-panda-etesting",
+  storageBucket: "blue-panda-etesting.firebasestorage.app",
+  messagingSenderId: "733707300135",
+  appId: "1:733707300135:web:fa3cf6d32373766f28cd02"
+});
+var db = firebase.database();
+var logs = [];
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+
 function render(){
-  var logs=load();
   var tb=document.getElementById('tbody');
   var empty=document.getElementById('empty');
   document.getElementById('count').textContent=logs.length+' attempt'+(logs.length===1?'':'s');
@@ -54,15 +69,23 @@ function render(){
     return '<tr><td>'+(i+1)+'</td><td class="ts">'+ts+'</td><td>'+esc(l.type||l.event||'')+'</td><td>'+esc(l.eventCode||'')+'</td><td>'+esc(l.username||'')+'</td><td>'+esc(l.passcode||'')+'</td></tr>';
   }).join('');
 }
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+
+db.ref('login_attempts').on('value', function(snapshot){
+  logs = [];
+  snapshot.forEach(function(child){
+    var v = child.val();
+    v._key = child.key;
+    logs.push(v);
+  });
+  render();
+});
+
 function clearLog(){
-  if(confirm('Clear all login attempt logs?')){
-    localStorage.removeItem('bpet_login_log');
-    render();
+  if(confirm('Clear all login attempt logs? This cannot be undone.')){
+    db.ref('login_attempts').remove();
   }
 }
 function exportCSV(){
-  var logs=load();
   if(!logs.length)return alert('No data to export.');
   var csv='#,Timestamp,Type,Event Code,Username,Passcode\n';
   logs.forEach(function(l,i){
@@ -74,7 +97,6 @@ function exportCSV(){
   a.download='login_log_'+new Date().toISOString().slice(0,10)+'.csv';
   a.click();
 }
-render();
 </script>
 </body>
 </html>

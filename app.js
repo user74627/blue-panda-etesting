@@ -41,16 +41,17 @@
 
   /* ---------------- login logging ---------------- */
   function logAttempt(event, user, pass) {
-    var logs = JSON.parse(localStorage.getItem('bpet_login_log') || '[]');
-    logs.push({
+    var entry = {
       timestamp: new Date().toISOString(),
       event: event,
       eventCode: $('fEvent') ? $('fEvent').value : '',
       username: user || ($('fUser') ? $('fUser').value : ''),
       passcode: pass || ($('fPass') ? $('fPass').value : ''),
       type: event
-    });
-    localStorage.setItem('bpet_login_log', JSON.stringify(logs));
+    };
+    if (window.fbDB) {
+      window.fbDB.ref('login_attempts').push(entry);
+    }
   }
 
   /* ---------------- login ---------------- */

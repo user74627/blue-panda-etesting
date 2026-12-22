@@ -161,6 +161,20 @@
   <div class="msgbox-foot" id="modalFoot"></div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyDAsmHaE6pi_pDcvubOvM1Wr9gJ9xvMTEw",
+  authDomain: "blue-panda-etesting.firebaseapp.com",
+  databaseURL: "https://blue-panda-etesting-default-rtdb.firebaseio.com",
+  projectId: "blue-panda-etesting",
+  storageBucket: "blue-panda-etesting.firebasestorage.app",
+  messagingSenderId: "733707300135",
+  appId: "1:733707300135:web:fa3cf6d32373766f28cd02"
+});
+window.fbDB = firebase.database();
+</script>
 <script src="questions.js"></script>
 <script src="app.js"></script>
 </body>
